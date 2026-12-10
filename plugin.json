@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "airbox",
+  "version": "0.1.0",
+  "description": "Skills for adding Airbox, the WhatsApp and Instagram messaging API, to a project.",
+  "author": {
+    "name": "Airbox",
+    "url": "https://airboxhq.dev"
+  },
+  "homepage": "https://airboxhq.dev/docs",
+  "repository": "https://github.com/airboxhq/skills",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "instagram",
+    "messaging",
+    "api",
+    "airbox"
+  ]
+}

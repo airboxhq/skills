@@ -1,0 +1,18 @@
+{
+  "name": "airboxhq",
+  "owner": {
+    "name": "Airbox",
+    "url": "https://airboxhq.dev"
+  },
+  "metadata": {
+    "description": "Airbox's plugins for coding agents: WhatsApp and Instagram messaging through one API."
+  },
+  "plugins": [
+    {
+      "name": "airbox",
+      "source": "./",
+      "description": "Skills for adding Airbox, the WhatsApp and Instagram messaging API, to a project.",
+      "version": "0.1.0"
+    }
+  ]
+}
