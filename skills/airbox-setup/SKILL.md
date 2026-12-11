@@ -7,6 +7,8 @@ description: Adds Airbox to this project so it sends and receives WhatsApp and I
 
 Airbox is one REST API for WhatsApp and Instagram messages. Follow the steps in order. [llms.txt](https://airboxhq.dev/llms.txt) indexes the docs, and [llms-full.txt](https://airboxhq.dev/llms-full.txt) holds the whole API in one file.
 
+Airbox's MCP server, https://mcp.airboxhq.dev/mcp, searches these docs and sends on the simulator from your own tools, once the person approves it in the browser. [MCP server](https://airboxhq.dev/docs/mcp.md) has the line for each agent. Add it only if the person agrees.
+
 ## Rules
 
 - Keep the key and the signing secret on the server, in environment variables. Never write them in code, print them or commit them, and check that `.env` is in `.gitignore`.
@@ -15,7 +17,7 @@ Airbox is one REST API for WhatsApp and Instagram messages. Follow the steps in 
 
 ## 1. Get the key
 
-Read `AIRBOX_API_KEY` from the environment. If it is not set, ask the person to sign up at https://app.airboxhq.dev/signup, confirm their email and paste the test key shown then. Save it in the project's `.env` as `AIRBOX_API_KEY`.
+Read `AIRBOX_API_KEY` from the environment. If it is not set and the MCP server is connected, call `new_test_key` and give the person its link: they make the key and add its line to `.env` themselves. Otherwise ask them to sign up at https://app.airboxhq.dev/signup, confirm their email and paste the test key shown then, and save it in the project's `.env` as `AIRBOX_API_KEY`.
 
 ## 2. Install the SDK
 
