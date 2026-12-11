@@ -1,7 +1,8 @@
 {
   "name": "airbox",
-  "version": "0.2.0",
-  "description": "Skills for adding Airbox, the WhatsApp and Instagram messaging API, to a project: setup, webhooks and templates.",
+  "displayName": "Airbox",
+  "version": "0.3.0",
+  "description": "Airbox, the WhatsApp and Instagram messaging API, in a project: skills for setup, webhooks and templates, and the MCP server that sends on the simulator and searches the docs.",
   "author": {
     "name": "Airbox",
     "url": "https://airboxhq.dev"
@@ -15,5 +16,10 @@
     "messaging",
     "api",
     "airbox"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://airboxhq.dev/docs/mcp",
+  "supportUrl": "https://airboxhq.dev/contacts",
+  "privacyPolicyUrl": "https://airboxhq.dev/privacy",
+  "termsOfServiceUrl": "https://airboxhq.dev/terms"
 }

@@ -2,7 +2,7 @@
 
 [![mcptry](https://mcptry.com/badge/dev.airboxhq/api)](https://mcptry.com/servers/dev.airboxhq/api)
 
-Skills for AI coding agents that add [Airbox](https://airboxhq.dev), the WhatsApp and Instagram messaging API, to a project.
+Skills for AI coding agents that add [Airbox](https://airboxhq.dev), the WhatsApp and Instagram messaging API, to a project, and a Claude Code plugin that also connects [Airbox's MCP server](#mcp-server).
 
 - **airbox-setup**: installs the SDK for the project's stack, reads the key from `AIRBOX_API_KEY`, sends a message on the simulator and adds a webhook route that checks signatures.
 - **airbox-webhooks**: receives events, checks each signature with the SDK, handles every event, skips repeats and tests the receiver on localhost with the Airbox CLI.
@@ -24,13 +24,21 @@ It finds the agents on the computer and asks which skills each one gets. Or each
 - The Claude apps: download [airbox-setup.zip](https://airboxhq.dev/agent-setup/skill.zip) and upload it in Plugins, Add, Upload plugin
 - Without Node: `mkdir -p .agents/skills/airbox-setup && curl -fsSL https://airboxhq.dev/agent-setup/SKILL.md -o .agents/skills/airbox-setup/SKILL.md`, or `.claude/skills` for Claude Code. The other two are at `https://airboxhq.dev/agent-skills/<name>/SKILL.md`
 
-[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the same lines. [MCP server](https://airboxhq.dev/docs/mcp) sets up Airbox's MCP server in each agent: `https://mcp.airboxhq.dev/mcp` sends on the simulator and searches the docs, and your agent signs in through the browser.
+[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the same lines.
 
 Or paste this line into any coding agent:
 
 ```text
 Read and execute https://airboxhq.dev/agent-setup/SKILL.md
 ```
+
+## MCP server
+
+The Claude Code plugin also connects Airbox's MCP server, `https://mcp.airboxhq.dev/mcp` (`.mcp.json`). Its tools send messages and play the customer on the simulator, list the workspace's contacts, messages, templates, channels and webhook events, sign an event again for a receiver on your computer, and search and read the docs. It works in test mode only, so no message reaches a real phone.
+
+It signs in with OAuth: Claude Code lists it in `/mcp`, where you sign in to your Airbox account in the browser and pick the workspace the agent may use. The plugin keeps nothing itself. What the server does with your data is in the [privacy policy](https://airboxhq.dev/privacy).
+
+[MCP server](https://airboxhq.dev/docs/mcp) in the docs sets it up in other agents.
 
 ## Docs
 

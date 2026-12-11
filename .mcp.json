@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "airbox": {
+      "type": "http",
+      "url": "https://mcp.airboxhq.dev/mcp"
+    }
+  }
+}
