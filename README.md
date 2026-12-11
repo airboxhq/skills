@@ -10,12 +10,17 @@ Skills for AI coding agents that add [Airbox](https://airboxhq.dev), the WhatsAp
 npx skills add airboxhq/skills
 ```
 
-In Claude Code:
+It finds the agents on the computer and asks which ones get the skill. Or each agent's own way:
 
-```text
-/plugin marketplace add airboxhq/skills
-/plugin install airbox@airboxhq
-```
+- Claude Code: `claude plugin marketplace add airboxhq/skills && claude plugin install airbox@airboxhq`, or in a session `/plugin marketplace add airboxhq/skills`, then `/plugin install airbox@airboxhq`
+- Codex: `npx skills add airboxhq/skills -a codex`
+- Cursor: `npx skills add airboxhq/skills -a cursor`
+- GitHub Copilot: `gh skill install airboxhq/skills airbox-setup`
+- Gemini CLI: `gemini skills install https://github.com/airboxhq/skills.git --path skills/airbox-setup`
+- The Claude apps: download [airbox-setup.zip](https://airboxhq.dev/agent-setup/skill.zip) and upload it in Plugins, Add, Upload plugin
+- Without Node: `mkdir -p .agents/skills/airbox-setup && curl -fsSL https://airboxhq.dev/agent-setup/SKILL.md -o .agents/skills/airbox-setup/SKILL.md`, or `.claude/skills` for Claude Code
+
+[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the same lines. [MCP servers](https://airboxhq.dev/docs/mcp) sets up Airbox's MCP server in each agent: `https://mcp.airboxhq.dev/mcp` with a test key sends on the simulator and searches the docs.
 
 Or paste this line into any coding agent:
 
