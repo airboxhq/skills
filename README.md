@@ -20,7 +20,7 @@ It finds the agents on the computer and asks which ones get the skill. Or each a
 - The Claude apps: download [airbox-setup.zip](https://airboxhq.dev/agent-setup/skill.zip) and upload it in Plugins, Add, Upload plugin
 - Without Node: `mkdir -p .agents/skills/airbox-setup && curl -fsSL https://airboxhq.dev/agent-setup/SKILL.md -o .agents/skills/airbox-setup/SKILL.md`, or `.claude/skills` for Claude Code
 
-[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the same lines. [MCP servers](https://airboxhq.dev/docs/mcp) sets up Airbox's MCP server in each agent: `https://mcp.airboxhq.dev/mcp` with a test key sends on the simulator and searches the docs.
+[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the same lines. [MCP server](https://airboxhq.dev/docs/mcp) sets up Airbox's MCP server in each agent: `https://mcp.airboxhq.dev/mcp` sends on the simulator and searches the docs, and your agent signs in through the browser.
 
 Or paste this line into any coding agent:
 
