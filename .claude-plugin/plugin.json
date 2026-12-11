@@ -1,7 +1,7 @@
 {
   "name": "airbox",
-  "version": "0.1.0",
-  "description": "Skills for adding Airbox, the WhatsApp and Instagram messaging API, to a project.",
+  "version": "0.2.0",
+  "description": "Skills for adding Airbox, the WhatsApp and Instagram messaging API, to a project: setup, webhooks and templates.",
   "author": {
     "name": "Airbox",
     "url": "https://airboxhq.dev"
