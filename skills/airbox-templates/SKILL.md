@@ -1,30 +1,39 @@
 ---
 name: airbox-templates
-description: Writes to WhatsApp customers through Airbox inside and outside the 24-hour window. Answers with free text while the window is open, sends an approved template with its parameters when it is closed, records the customer's consent before writing first and recovers from outside_window. Use it when asked to message customers who have not written in a day, to send WhatsApp templates or reminders, or to fix outside_window, no_consent or template errors.
+description: Writes to WhatsApp customers through Airbox inside and outside the 24-hour window. Answers with free text while the window is open, sends an approved template with its parameters when it is closed, records the customer's consent before writing first and recovers from outside_window. Use it when asked to message customers who have not written in a day, to send WhatsApp templates or reminders, to send to a list of customers, or to fix outside_window, no_consent or template errors. To add Airbox to a project first use airbox-setup, and to receive events use airbox-webhooks.
 ---
 
 # Templates and the 24-hour window with Airbox
 
-WhatsApp lets free text through only as a reply, within 24 hours of the customer's last message. To write after that, or to write first, send a template Meta approved. Instagram has no templates. Follow the steps in order. [Templates and consent](https://airboxhq.dev/docs/templates.md) is the whole guide. If the project has no Airbox SDK or key yet, follow the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md) first.
+WhatsApp lets free text through only as a reply, within 24 hours of the customer's last message. To write after that, or to write first, send a template Meta approved. Read the gotchas, then follow the steps in order. [Templates and consent](https://airboxhq.dev/docs/templates.md) is the whole guide. If the project has no Airbox SDK or key yet, follow the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md) first.
 
-## Rules
+## Gotchas
+
+- Only the customer's message opens the window or moves it. The business's own messages never do, so a chat the business keeps writing in still closes 24 hours after the customer last wrote.
+- Meta bills the business for most templates, per message delivered, and a sent message can't be taken back.
+- Numbers go in E.164, such as `+77011234567`. Turn the numbers the project stores, such as `8 701 123 45 67`, into E.164 before sending.
+- A refused send keeps its `Idempotency-Key`. Send the corrected message with a new one.
+- In test mode the templates still come from the workspace's WhatsApp number. Until one is connected the list is empty, and `template_not_found` is what a send gets.
+- Instagram has no templates. Outside the window there, wait for the customer to write.
+
+## Guardrails
 
 - Work with a test key from `AIRBOX_API_KEY`. It starts with `abx_test_` and sends only to the simulator. Move to a live key only when the person asks.
+- Stop and ask the person before a template or any message goes out with a live key. Show them the template, its values and who gets it, and ask again before writing to more than one customer at once.
 - Record consent only for a customer who agreed to hear from the business, never just to get past `no_consent`.
+- If no approved template says what the person wants, tell them. Never send one that says something else, or leave part of the message out to make it fit.
 - Change nothing in the person's Airbox account. Meta approves the templates, and the API lists and sends them.
 
 ## 1. Check the window
 
-`free_text_until` says until when you may answer a customer with free text. It comes on each `message.received` event and on the contact from `GET /v1/contacts/{id}`, and a new message from the customer moves it. On the contact it is `null` when they have not written in the last 90 days.
+`free_text_until` says until when you may answer a customer with free text. It comes on each `message.received` event and on the contact, and a new message from the customer moves it. On the contact it is `null` when they have not written in the last 90 days. Read it for each customer, even when writing to many. By phone, `GET /v1/contacts?phone=+77011234567`: `client.contacts.list({ phone })` in Node.js and `$client->contacts->list(['phone' => $phone])` in PHP. An empty list means they have never written. By id, `GET /v1/contacts/{id}`.
 
 - Before `free_text_until`: send free text, `POST /v1/messages` with `type` `text`. See [Sending messages](https://airboxhq.dev/docs/sending.md).
-- After it, or `null` on WhatsApp: send a template.
+- After it, `null` or no contact, on WhatsApp: send a template.
 
 ## 2. Pick a template
 
 `GET /v1/templates` lists the number's approved templates with their `name`, `language`, `category`, `parameters`, the placeholders in the order their values go, and `body`, the text with the placeholders in it. `airbox templates list` shows them in a terminal.
-
-In test mode too the templates come from the workspace's WhatsApp number, so until one is connected the list is empty and a template send gets `template_not_found`.
 
 ## 3. Send it
 
@@ -39,7 +48,18 @@ In test mode too the templates come from the workspace's WhatsApp number, so unt
 
 Positional placeholders, such as `{{1}}`, take an array in their order, and named ones may take an object by name.
 
-Send an `Idempotency-Key`, such as the order number, so a retry never sends twice. The calls in each SDK:
+Send an `Idempotency-Key`, such as the order number, so a retry never sends twice. In Node.js, PHP and Laravel:
+
+```javascript
+const { data, error } = await client.templates.send("order_ready", { to: "+77011234567", language: "en", parameters: ["1042"] }, { idempotencyKey: "order-1042" });
+```
+
+```php
+$client->templates->send('order_ready', ['to' => '+77011234567', 'language' => 'en', 'parameters' => ['1042']], ['idempotency_key' => 'order-1042']);
+Airbox::templates()->send('order_ready', ['to' => '+77011234567', 'language' => 'en', 'parameters' => ['1042']], ['idempotency_key' => 'order-1042']);
+```
+
+The calls in each SDK:
 
 | Endpoint | Node.js | PHP | Python | Go | .NET | Rust |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,8 +75,6 @@ Send an `Idempotency-Key`, such as the order number, so a retry never sends twic
 Before a template goes to a number that has never written to the workspace, record that the customer agreed: `POST /v1/contacts/{phone}/consent`, or `airbox contacts consent grant +77011234567`. When they change their mind, `DELETE /v1/contacts/{phone}/consent`, or `airbox contacts consent withdraw +77011234567`. Consent recorded with a test key counts only on the simulator.
 
 ## 5. Recover from errors
-
-A refused send keeps its `Idempotency-Key`, so send the corrected message with a new one.
 
 - `outside_window`: The customer has not written to you in the last 24 hours, and WhatsApp lets free text through only as a reply. Send an approved template.
 - `template_not_found`: There is no approved template with this name and language. GET /v1/templates lists the approved ones.
