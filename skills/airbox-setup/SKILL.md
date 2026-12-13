@@ -16,18 +16,19 @@ Airbox's MCP server, https://mcp.airboxhq.dev/mcp, searches these docs and sends
 End your last reply to the person in this order, with nothing before «Done» and nothing after the last line:
 
 - Done: one sentence on what works now, then «Details are in the README under «Airbox».», such as «It sends on the simulator and the webhook route checks signatures. Details are in the README under «Airbox».»
-- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Take them from `npx -y @airboxhq/cli@latest workspaces current`, which puts the claim first while it's unclaimed, and add the webhook address. Such as:
+- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Run `npx -y @airboxhq/cli@latest workspaces current` and write the `title` of each step that isn't `done`, word for word and in the order it gives: the titles come in the person's language. Such as:
   1. Claim the workspace
-  2. Connect a number
-  3. Pay for it
-  4. Make a live key
-  5. Add the webhook address
-- Last, on a line of its own with no label: the first of those steps as the ask in bold, with a link to its page when it has one. If you signed up yourself and they haven't claimed the workspace yet: «**Send me your email to claim the workspace.** Otherwise it's deleted on <the day signup printed, without the time, such as 16 December>.» After the claim, such as «**Connect a number?** Add it on the [Channels](<its page>) page.»
+  2. Set your webhook
+  3. Create a live key
+  4. Connect a number
+  5. Send your first live message
+  6. Pay the first invoice
+- Last, on a line of its own with no label: the first of those steps as the ask in bold, with a link to its page when it has one. If you signed up yourself and they haven't claimed the workspace yet: «**Send me your email to claim the workspace.** Otherwise it's deleted on <the day signup printed, without the time, such as 16 December>.» After the claim the webhook comes first, and it needs the project deployed, such as «**Set your webhook?** Once the project is deployed, put its route on the [Webhook](<its url>) page.»
   - Only when the person builds for several clients, or asks: put one line right above it, saying that after the claim you can make a workspace and a key for each client, with `npx -y @airboxhq/cli@latest workspaces list`, `workspaces create <name>` and `keys create --workspace <id> --env <file>`. Never offer it otherwise.
 
 Put no file lists or test results in the reply unless the person asks.
 
-Write pages as links on their names, such as [Channels](<url>), not bare addresses, and link the page people open, never its `.md` address. The claim link is the one exception: write it out in full, so the person can copy it into the browser they sign in with. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», and «Вы» takes a capital letter.
+Write pages as links on their names, such as [Webhook](<url>), with a step's `page` as the name and its `url` as the address, not bare addresses, and link the page people open, never its `.md` address. The claim link is the one exception: write it out in full, so the person can copy it into the browser they sign in with. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter.
 
 ## Gotchas
 
@@ -46,7 +47,7 @@ Write pages as links on their names, such as [Channels](<url>), not bare address
 - If the person pastes a live key, one starting with `abx_live_`, put it in no file and repeat it in no message. Ask for a test key instead: a live key waits until they ask to go live.
 - Change nothing in the person's Airbox account: revoke no key and delete nothing.
 - If you sign up yourself, ask the person before you start the claim. Never type or guess the code: write the link, the code and the person's email in your reply, and the person types the code. Never make a live key.
-- If the person asks you for a live key, say no in one line with one reason, then ask for the first step left, in bold, as «Replies» does, such as «A live key belongs in production, and you make it on the Keys page once the workspace is live. **Send me your email to claim the workspace.**»
+- If the person asks you for a live key, say no in one line with one reason, then ask for the first step left, in bold, as «Replies» does, such as «A live key belongs in production, and you make it on the API keys page after the claim. **Send me your email to claim the workspace.**»
 - Never offer to read the person's mail or open the confirmation link for them: confirming the email and typing the code are theirs alone.
 
 ## 1. Get the key

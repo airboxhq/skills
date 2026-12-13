@@ -24,7 +24,7 @@ End your last reply to the person in this order, with nothing before «Done» an
 
 Put no file lists or test results in the reply unless the person asks.
 
-Write pages as links on their names, such as [Channels](<url>), not bare addresses, and link the page people open, never its `.md` address. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», and «Вы» takes a capital letter.
+Write pages as links on their names, such as [Channels](<url>), not bare addresses, and link the page people open, never its `.md` address. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter.
 
 ## Gotchas
 
@@ -42,7 +42,7 @@ Write pages as links on their names, such as [Channels](<url>), not bare address
 - Record consent only for a customer who agreed to hear from the business, never just to get past `no_consent`.
 - If no approved template says what the person wants, tell them. Never send one that says something else, or leave part of the message out to make it fit.
 - Change nothing in the person's Airbox account. Meta approves the templates, and the API lists and sends them.
-- Never make a live key. If the person asks you for one, say no in one line with one reason, then ask for the first step left, in bold, as the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md)'s «Replies» does, such as «A live key belongs in production, and you make it on the Keys page once the workspace is live. **Send me your email to claim the workspace.**»
+- Never make a live key. If the person asks you for one, say no in one line with one reason, then ask for the first step left, in bold, as the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md)'s «Replies» does, such as «A live key belongs in production, and you make it on the API keys page after the claim. **Send me your email to claim the workspace.**»
 
 ## 1. Check the window
 

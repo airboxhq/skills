@@ -22,7 +22,7 @@ End your last reply to the person in this order, with nothing before «Done» an
 
 Put no file lists or test results in the reply unless the person asks.
 
-Write pages as links on their names, such as [Webhook](<url>), not bare addresses, and link the page people open, never its `.md` address. The route's address is the one exception: write it out in full, in backticks, as the person pastes it on the Webhook page. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», and «Вы» takes a capital letter.
+Write pages as links on their names, such as [Webhook](<url>), not bare addresses, and link the page people open, never its `.md` address. The route's address is the one exception: write it out in full, in backticks, as the person pastes it on the Webhook page. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter.
 
 ## Gotchas
 
@@ -37,7 +37,7 @@ Write pages as links on their names, such as [Webhook](<url>), not bare addresse
 - Keep the signing secret on the server, in `AIRBOX_WEBHOOK_SECRET`. It starts with `whsec_`. Never write it in code, print it or commit it.
 - Never switch the signature check off or loosen it to make a test pass. Test with the CLI, which signs, as step 4 shows.
 - Change nothing in the person's Airbox account. The webhook address, its events and its secret are theirs to set.
-- Never make a live key. If the person asks you for one, say no in one line with one reason, then ask for the first step left, in bold, as the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md)'s «Replies» does, such as «A live key belongs in production, and you make it on the Keys page once the workspace is live. **Send me your email to claim the workspace.**»
+- Never make a live key. If the person asks you for one, say no in one line with one reason, then ask for the first step left, in bold, as the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md)'s «Replies» does, such as «A live key belongs in production, and you make it on the API keys page after the claim. **Send me your email to claim the workspace.**»
 
 ## 1. Add the route
 
