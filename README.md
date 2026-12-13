@@ -29,7 +29,7 @@ It finds the agents on the computer and asks which skills each one gets. Or each
 Or paste this line into any coding agent:
 
 ```text
-Read and execute https://airboxhq.dev/agent-setup/SKILL.md
+Read https://airboxhq.dev/agent-setup/SKILL.md with curl and follow it.
 ```
 
 ## MCP server
