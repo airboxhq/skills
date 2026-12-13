@@ -28,7 +28,7 @@ Write pages as links on their names, such as [Webhook](<url>), not bare addresse
 
 - Check the signature on the body exactly as it arrived, before anything parses it. A JSON parser, a middleware that trims strings or a re-encode changes the bytes, and the check fails.
 - Answer 2xx first and do the work after. A slow answer or an error brings the event again: 8 tries in all over about 21 hours.
-- A retry keeps its `webhook-id`, so one event can arrive twice. Skip the ids you have handled.
+- A retry keeps its `webhook-id`, which the SDK puts in the event's `id`, so one event can arrive twice. Skip the ids you have handled.
 - Events can come out of order: a retried event may arrive after a later one. Go by the times in `data`, such as `sent_at`, `delivered_at` or `read_at`, not by when an event arrived.
 - New event types come without notice. Answer 2xx to a type you do not know.
 
@@ -52,15 +52,15 @@ Add a public `POST` route. Pass the raw body and the headers to the SDK's call, 
 
 Answer 400 when the call refuses the event, and 500 when the secret is missing. In PHP the call returns an object, so read `$event->type` and `$event->data`. In Laravel pass the secret from `config()` as the third argument, such as `Webhook::verify($request->getContent(), $request->headers->all(), config('airbox.webhook.secret'))`, since the SDK's own reading of the environment, like `env()`, finds nothing once the config is cached. [Webhooks](https://airboxhq.dev/docs/webhooks.md) has a whole receiver for each SDK, and how to check the signature by hand without one.
 
-With Laravel, `airboxhq/airbox-laravel` checks the signature on its own route, `POST /airbox/webhook`, and fires `MessageReceived`, `MessageStatusUpdated`, `MessageRefused` or `ChannelUpdated` by the event's type. Listen to those instead of adding a route.
+With Laravel, `airboxhq/airbox-laravel` checks the signature on its own route, `POST /airbox/webhook`, and fires `MessageReceived`, `MessageStatusUpdated`, `MessageRefused` or `ChannelUpdated` by the event's type. Listen to those instead of adding a route. The route answers 200 once the listeners that aren't queued have run and skips no repeats, so queue slow work and skip an `$event->id` you have handled.
 
 ## 2. Answer at once
 
-Answer 2xx as soon as the signature checks out, and handle the event after, in a queued job where the project has queues. Skip an event whose `webhook-id` you have handled, as a retry repeats it.
+Answer 2xx as soon as the signature checks out, and handle the event after, in a queued job where the project has queues. Skip an event whose `id` you have handled, as a retry repeats it.
 
 ## 3. Handle each event
 
-Each event has `type`, `mode`, `timestamp`, `workspace` and `data`. Act on `type`:
+Each event has `id`, `type`, `mode`, `timestamp`, `workspace` and `data`. Act on `type`:
 
 - `message.received`: a customer wrote. `data` has `from`, `channel`, `contact_id`, `type` with the text or the file, and `free_text_until`, until when you may answer with free text. See [message.received](https://airboxhq.dev/docs/api/message-received.md).
 - `message.status`: a message was `sent`, `delivered`, `read` or `failed`, the reason in `error.code`. `data` is the whole message, and `sent_by` says who sent it. See [message.status](https://airboxhq.dev/docs/api/message-status.md).
