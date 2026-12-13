@@ -16,7 +16,7 @@ Airbox's MCP server, https://mcp.airboxhq.dev/mcp, searches these docs and sends
 End your last reply to the person in this order, with nothing before «Done» and nothing after the last line:
 
 - Done: one sentence on what works now, then «Details are in the README under «Airbox».», such as «It sends on the simulator and the webhook route checks signatures. Details are in the README under «Airbox».»
-- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Run `npx -y @airboxhq/cli@latest workspaces current` and write the `title` of each step that isn't `done`, word for word and in the order it gives: the titles come in the person's language. Such as:
+- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Run `npx -y @airboxhq/cli@latest workspaces current` and write the `title` of each step that isn't `done`, word for word and in the order it gives. After a claim with `--lang` the titles come in the person's language. Before the claim they come in English, so in Russian use the titles below. Such as:
   1. Claim the workspace
   2. Set your webhook
   3. Create a live key
@@ -28,7 +28,7 @@ End your last reply to the person in this order, with nothing before «Done» an
 
 Put no file lists or test results in the reply unless the person asks.
 
-Write pages as links on their names, such as [Webhook](<url>), with a step's `page` as the name and its `url` as the address, not bare addresses, and link the page people open, never its `.md` address. The claim link is the one exception: write it out in full, so the person can copy it into the browser they sign in with. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter.
+Write pages as links on their names, such as [Webhook](<url>), with a step's `page` as the name and its `url` as the address, not bare addresses, and link the page people open, never its `.md` address. The claim link is the one exception: write it out in full, so the person can copy it into the browser they sign in with. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter. Before the claim, write the steps in Russian as the account names them, in this order: «Подтвердите организацию», «Укажите вебхук», «Создайте боевой ключ», «Подключите номер», «Отправьте первое боевое сообщение», «Оплатите первый счёт».
 
 ## Gotchas
 
