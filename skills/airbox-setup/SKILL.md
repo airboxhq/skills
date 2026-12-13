@@ -5,9 +5,29 @@ description: Adds Airbox to this project so it sends and receives WhatsApp and I
 
 # Set up Airbox
 
+Read this file whole, such as with `curl -fsS https://airboxhq.dev/agent-setup/SKILL.md`: a summary drops the reply rules below.
+
 Airbox is one REST API for WhatsApp and Instagram messages. Read the gotchas, then follow the steps in order. [llms.txt](https://airboxhq.dev/llms.txt) indexes the docs, and [llms-full.txt](https://airboxhq.dev/llms-full.txt) holds the whole API in one file.
 
 Airbox's MCP server, https://mcp.airboxhq.dev/mcp, searches these docs and sends on the simulator from your own tools, once the person approves it in the browser. [MCP server](https://airboxhq.dev/docs/mcp.md) has the line for each agent.
+
+## Replies
+
+End your last reply to the person in this order, with nothing before «Done» and nothing after the last line:
+
+- Done: one sentence on what works now, then «Details are in the README under «Airbox».», such as «It sends on the simulator and the webhook route checks signatures. Details are in the README under «Airbox».»
+- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Take them from `npx -y @airboxhq/cli@latest workspaces current`, which puts the claim first while it's unclaimed, and add the webhook address. Such as:
+  1. Claim the workspace
+  2. Connect a number
+  3. Pay for it
+  4. Make a live key
+  5. Add the webhook address
+- Last, on a line of its own with no label: the first of those steps as the ask in bold, with a link to its page when it has one. If you signed up yourself and they haven't claimed the workspace yet: «**Send me your email to claim the workspace.** Otherwise it's deleted on <the day signup printed, without the time, such as 16 December>.» After the claim, such as «**Connect a number?** Add it on the [Channels](<its page>) page.»
+  - Only when the person builds for several clients, or asks: put one line right above it, saying that after the claim you can make a workspace and a key for each client, with `npx -y @airboxhq/cli@latest workspaces list`, `workspaces create <name>` and `keys create --workspace <id> --env <file>`. Never offer it otherwise.
+
+Put no file lists or test results in the reply unless the person asks.
+
+Write pages as links on their names, such as [Channels](<url>), not bare addresses, and link the page people open, never its `.md` address. The claim link is the one exception: write it out in full, so the person can copy it into the browser they sign in with. For several clients, write one line per client with its pages as named links, and say the steps they share once. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», and «Вы» takes a capital letter.
 
 ## Gotchas
 
@@ -16,7 +36,7 @@ Airbox's MCP server, https://mcp.airboxhq.dev/mcp, searches these docs and sends
 - Numbers go in E.164, such as `+77011234567`. Turn the numbers the project stores, such as `8 701 123 45 67`, into E.164 before sending.
 - To write first on WhatsApp, or a day after the customer last wrote, send a template with the SDK's `templates.send()`, as airbox-templates shows.
 - The webhook signature is checked on the body exactly as it arrived. Parsing the JSON or trimming its strings first breaks the check.
-- Webhooks can't reach localhost.
+- Webhooks can't reach localhost, so test them with `webhooks listen`, as step 4 shows.
 - You can't connect the client's WhatsApp number. Its owner joins it by a link. See [Connecting a client](https://airboxhq.dev/docs/connecting.md).
 
 ## Guardrails
@@ -25,10 +45,15 @@ Airbox's MCP server, https://mcp.airboxhq.dev/mcp, searches these docs and sends
 - Stop and ask the person before you add the MCP server, use a live key or send to a real number.
 - If the person pastes a live key, one starting with `abx_live_`, put it in no file and repeat it in no message. Ask for a test key instead: a live key waits until they ask to go live.
 - Change nothing in the person's Airbox account: revoke no key and delete nothing.
+- If you sign up yourself, ask the person before you start the claim. Never type or guess the code: write the link, the code and the person's email in your reply, and the person types the code. Never make a live key.
+- If the person asks you for a live key, say no in one line with one reason, then ask for the first step left, in bold, as «Replies» does, such as «A live key belongs in production, and you make it on the Keys page once the workspace is live. **Send me your email to claim the workspace.**»
+- Never offer to read the person's mail or open the confirmation link for them: confirming the email and typing the code are theirs alone.
 
 ## 1. Get the key
 
-Read `AIRBOX_API_KEY` from the environment. If it is not set and the MCP server is connected, call `new_test_key` and give the person its link: they make the key and add its line to `.env` themselves. Otherwise ask them to sign up at https://app.airboxhq.dev/signup, confirm their email and paste the test key shown then, and save it in the project's `.env` as `AIRBOX_API_KEY`.
+Read `AIRBOX_API_KEY` from the environment. If it is not set and the MCP server is connected, call `new_test_key` and give the person its link: they make the key and add its line to `.env` themselves.
+
+With neither, sign up with the Airbox CLI: `npx -y @airboxhq/cli@latest signup --name "<your product>, <the project>"`, such as `--name "Claude Code, shop-backend"`. It saves a test key in `.env` as `AIRBOX_API_KEY` and keeps the claim token outside the project. The workspace works in test mode only. To go live, the person claims it first: unclaimed, it's deleted after 72 hours. When they agree, ask for their email and run `npx -y @airboxhq/cli@latest claim <their email>` in the background. If the person writes in a language other than English, pass it with `--lang`, such as `--lang ru`, so the link and the pages come in it. Reply to the person in their language, in this shape, with nothing else but that you'll report when it goes through: the link on a line of its own, then «Sign up or sign in as **<their email>**: the link works only for that address. A new account confirms the email first.», then «Code: **<the code>**, until <the time the command printed, such as 14:05>.» With `--lang ru` the command prints these lines in Russian: send them as they are. When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», and «Вы» takes a capital letter. Then wait for the command to end. The key in `.env` keeps working after the claim. Exit code 3 means the code ran out or was typed wrong five times, as its message says: tell the person which in one line, then run `npx -y @airboxhq/cli@latest claim --new` for a new link and code, and reply in the same shape. When the person asks for a new code, run `claim --new` too. After an interruption, such as a new session, run `npx -y @airboxhq/cli@latest claim` with no email first: it shows the open claim again or finishes it. If the CLI can't run or has no `signup`, follow [Agent sign-up](https://airboxhq.dev/docs/agent-signup.md) by hand.
 
 ## 2. Install the SDK
 
@@ -42,7 +67,7 @@ Install the SDK for the project's language:
 - .NET: `dotnet add package AirboxHQ`
 - Rust: `cargo add airboxhq`
 
-With no SDK for the language, call `https://api.airboxhq.dev/v1` with `Authorization: Bearer <key>`. [SDKs](https://airboxhq.dev/docs/sdks.md) has a runnable example project for each language.
+With no SDK for the language, call `https://api.airboxhq.dev/v1` with `Authorization: Bearer <key>`. [SDKs](https://airboxhq.dev/docs/sdks.md) has a runnable example project for each language. Each SDK's page shows every call with its endpoint: [Node.js](https://airboxhq.dev/docs/sdks/node.md), [PHP](https://airboxhq.dev/docs/sdks/php.md), [Laravel](https://airboxhq.dev/docs/sdks/laravel.md), [Python](https://airboxhq.dev/docs/sdks/python.md), [Go](https://airboxhq.dev/docs/sdks/go.md), [.NET](https://airboxhq.dev/docs/sdks/dotnet.md), [Rust](https://airboxhq.dev/docs/sdks/rust.md).
 
 ## 3. Try it on the simulator
 
@@ -54,8 +79,8 @@ With no SDK for the language, call `https://api.airboxhq.dev/v1` with `Authoriza
 
 Add a public route for Airbox's webhooks. It checks the signature with the SDK and `AIRBOX_WEBHOOK_SECRET`, answers 200 at once, skips a `webhook-id` it has handled, as a retry repeats it, and handles the event after. Each customer message comes as `message.received`. The receiver for each SDK is in [Quickstart](https://airboxhq.dev/docs/quickstart.md), step 4. For delivery statuses and the other events, follow airbox-webhooks or [Webhooks](https://airboxhq.dev/docs/webhooks.md).
 
-Ask the person to deploy the project or open a tunnel to it, paste the route's address on the Webhook page of their Airbox account, tick `message.received` and save the Signing secret as `AIRBOX_WEBHOOK_SECRET`. Then write as a customer again: `message.received` should reach the route.
+While the project runs on this computer, run `npx -y @airboxhq/cli@latest webhooks listen --forward-to http://localhost:<the port it runs on>/<route>` in the background, such as `--forward-to http://localhost:3000/webhooks`. It saves the listen secret as `AIRBOX_WEBHOOK_SECRET` in `.env`, so restart the server if it is running. Then write as a customer again: `message.received` should reach the route, and listen's line should show 200. To go live, ask the person to deploy the project, paste the route's address on the Webhook page of their Airbox account, tick `message.received` and save the Signing secret from there as `AIRBOX_WEBHOOK_SECRET`.
 
 ## 5. Report
 
-Tell the person what you installed, where the key and the secret are read, and the webhook route's address. Name what is left to them: the webhook address and its secret, a live key when they are ready, and their client's number, which joins by a link.
+Write the details in the project's README, under the heading «Airbox»: what you installed, where the key and the secret are read, the webhook route's address and what is left to go live. Then end your reply as «Replies» above says.
