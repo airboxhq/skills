@@ -4,8 +4,8 @@
 
 Skills for AI coding agents that add [Airbox](https://airboxhq.dev), the WhatsApp and Instagram messaging API, to a project, and a Claude Code plugin that also connects [Airbox's MCP server](#mcp-server).
 
-- **airbox-setup**: installs the SDK for the project's stack, reads the key from `AIRBOX_API_KEY`, sends a message on the simulator and adds a webhook route that checks signatures.
-- **airbox-webhooks**: receives events, checks each signature with the SDK, handles every event, skips repeats and tests the receiver on localhost with the Airbox CLI.
+- **airbox-setup**: adds the SDK for the project's stack, reads the key from `AIRBOX_API_KEY`, sends a message on the simulator and adds a webhook route that checks signatures.
+- **airbox-webhooks**: receives events, checks each signature with the SDK, handles every event, skips repeats and tests the receiver on localhost with signed events from the Airbox MCP server.
 - **airbox-templates**: writes outside WhatsApp's 24-hour window with approved templates and their parameters, records the customer's consent and recovers from `outside_window`.
 
 ## Install
@@ -26,7 +26,7 @@ It signs in with OAuth: Claude Code lists it in `/mcp`, where you sign in to you
 - [llms.txt](https://airboxhq.dev/llms.txt), the docs index for agents, and [llms-full.txt](https://airboxhq.dev/llms-full.txt), all of it in one file
 - [OpenAPI](https://airboxhq.dev/openapi.json)
 
-The skills are built from the docs and served at [airboxhq.dev/agent-setup/SKILL.md](https://airboxhq.dev/agent-setup/SKILL.md), [airboxhq.dev/agent-skills/airbox-webhooks/SKILL.md](https://airboxhq.dev/agent-skills/airbox-webhooks/SKILL.md) and [airboxhq.dev/agent-skills/airbox-templates/SKILL.md](https://airboxhq.dev/agent-skills/airbox-templates/SKILL.md), and [/.well-known/agent-skills/index.json](https://airboxhq.dev/.well-known/agent-skills/index.json) lists them. The copies here follow them.
+The skills are built from the Airbox docs. Each change to them comes here as a new version.
 
 ## License
 
