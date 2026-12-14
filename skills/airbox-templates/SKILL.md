@@ -14,7 +14,7 @@ WhatsApp lets free text through only as a reply, within 24 hours of the customer
 End your last reply to the person in this order, with nothing before «Done» and nothing after the last line:
 
 - Done: one sentence on what works now, then «Details are in the README under «Airbox».», such as «It answers with text within the 24 hours, sends order_ready after them and records consent first. Details are in the README under «Airbox».»
-- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Take them from `npx -y @airboxhq/cli@latest workspaces current`, which puts the claim first while it's unclaimed, and add the templates Meta hasn't approved. Such as:
+- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Take them from `npx -y @airboxhq/cli@0.2.0 workspaces current`, which puts the claim first while it's unclaimed, and add the templates Meta hasn't approved. Such as:
   1. Claim the workspace
   2. Connect your client's number
   3. Get order_ready approved

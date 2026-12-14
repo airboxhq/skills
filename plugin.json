@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "airbox",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Airbox, the WhatsApp and Instagram messaging API, in a project: skills for setup, webhooks and templates, and the MCP server that sends on the simulator and searches the docs.",
   "author": {
     "name": "Airbox",

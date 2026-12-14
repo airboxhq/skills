@@ -72,13 +72,13 @@ With several workspaces, tell their events apart by `workspace.id`.
 
 ## 4. Test it on localhost
 
-Webhooks can't reach localhost, so test with the Airbox CLI. [CLI](https://airboxhq.dev/docs/cli.md) installs it, or run it through `npx -y @airboxhq/cli@latest` as below.
+Webhooks can't reach localhost, so test with the Airbox CLI. [CLI](https://airboxhq.dev/docs/cli.md) installs it, or run it through `npx -y @airboxhq/cli@0.2.0` as below.
 
-1. `npx -y @airboxhq/cli@latest webhooks listen --forward-to http://localhost:<the port it runs on>/<route>`, such as `http://localhost:3000/webhooks`, run in the background, forwards the workspace's test events to the route. It saves their signing secret as `AIRBOX_WEBHOOK_SECRET` in `.env`, so restart the server if it is running.
-2. `npx -y @airboxhq/cli@latest webhooks trigger http://localhost:3000/webhooks`, with the route's own address, posts a signed sample `message.received`. It signs with `--secret`, or `AIRBOX_WEBHOOK_SECRET` from the environment or `.env`, and fails unless the route answers 2xx.
+1. `npx -y @airboxhq/cli@0.2.0 webhooks listen --forward-to http://localhost:<the port it runs on>/<route>`, such as `http://localhost:3000/webhooks`, run in the background, forwards the workspace's test events to the route. It saves their signing secret as `AIRBOX_WEBHOOK_SECRET` in `.env`, so restart the server if it is running.
+2. `npx -y @airboxhq/cli@0.2.0 webhooks trigger http://localhost:3000/webhooks`, with the route's own address, posts a signed sample `message.received`. It signs with `--secret`, or `AIRBOX_WEBHOOK_SECRET` from the environment or `.env`, and fails unless the route answers 2xx.
 3. `--event webhook.test` sends the test event instead.
 4. `--secret whsec_d3Jvbmc=`, a wrong secret, must get 400 from the route, so the command fails.
-5. `npx -y @airboxhq/cli@latest simulate --from +77011234567 --text "Hello"` writes to the workspace as a customer with a test key, and listen prints `message.received … → 200`. See [Test mode](https://airboxhq.dev/docs/test-mode.md).
+5. `npx -y @airboxhq/cli@0.2.0 simulate --from +77011234567 --text "Hello"` writes to the workspace as a customer with a test key, and listen prints `message.received … → 200`. See [Test mode](https://airboxhq.dev/docs/test-mode.md).
 
 To go live, the person claims the workspace first, if you signed up yourself, then deploys the project, puts the route's address on the Webhook page and saves the Signing secret from there as `AIRBOX_WEBHOOK_SECRET`.
 
