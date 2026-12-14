@@ -36,7 +36,7 @@ Read https://airboxhq.dev/agent-setup/SKILL.md with curl and follow it.
 
 The Claude Code plugin also connects Airbox's MCP server, `https://mcp.airboxhq.dev/mcp` (`.mcp.json`). Its tools send messages and play the customer on the simulator, list the workspace's contacts, messages, templates, channels and webhook events, sign an event again for a receiver on your computer, and search and read the docs. It works in test mode only, so no message reaches a real phone.
 
-It signs in with OAuth: Claude Code lists it in `/mcp`, where you sign in to your Airbox account in the browser and pick the workspace the agent may use. The plugin keeps nothing itself. What the server does with your data is in the [privacy policy](https://airboxhq.dev/privacy).
+It signs in with OAuth: Claude Code lists it in `/mcp`, where you sign in to your Airbox account in the browser, or make one there with a code from your email, and approve the agent for your account. The plugin keeps nothing itself. What the server does with your data is in the [privacy policy](https://airboxhq.dev/privacy).
 
 [MCP server](https://airboxhq.dev/docs/mcp) in the docs sets it up in other agents.
 
