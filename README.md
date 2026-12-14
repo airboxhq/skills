@@ -10,27 +10,7 @@ Skills for AI coding agents that add [Airbox](https://airboxhq.dev), the WhatsAp
 
 ## Install
 
-```sh
-npx skills add airboxhq/skills
-```
-
-It finds the agents on the computer and asks which skills each one gets. Or each agent's own way:
-
-- Claude Code: `claude plugin marketplace add airboxhq/skills && claude plugin install airbox@airboxhq`, or in a session `/plugin marketplace add airboxhq/skills`, then `/plugin install airbox@airboxhq`
-- Codex: `npx skills add airboxhq/skills -a codex`
-- Cursor: `npx skills add airboxhq/skills -a cursor`
-- GitHub Copilot: `gh skill install airboxhq/skills airbox-setup`, and the same with `airbox-webhooks` or `airbox-templates`
-- Gemini CLI: `gemini skills install https://github.com/airboxhq/skills.git --path skills/airbox-setup`, or another skill's folder
-- The Claude apps: download [airbox-setup.zip](https://airboxhq.dev/agent-setup/skill.zip) and upload it in Plugins, Add, Upload plugin
-- Without Node: `mkdir -p .agents/skills/airbox-setup && curl -fsSL https://airboxhq.dev/agent-setup/SKILL.md -o .agents/skills/airbox-setup/SKILL.md`, or `.claude/skills` for Claude Code. The other two are at `https://airboxhq.dev/agent-skills/<name>/SKILL.md`
-
-[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the same lines.
-
-Or paste this line into any coding agent:
-
-```text
-Read https://airboxhq.dev/agent-setup/SKILL.md with curl and follow it.
-```
+[Agent skill](https://airboxhq.dev/docs/skill) in the docs has the install line for each agent: the skills CLI, Claude Code's plugin marketplace, Codex, Cursor, GitHub Copilot, Gemini CLI and the Claude apps, and a way with one file for an agent without Node.
 
 ## MCP server
 
