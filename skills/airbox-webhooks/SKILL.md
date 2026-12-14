@@ -1,28 +1,25 @@
 ---
 name: airbox-webhooks
-description: Receives Airbox webhooks in this project. Adds a route that checks each event's signature with the SDK, answers 2xx at once and handles message.received, message.status, message.refused and channel.updated, then tests it on localhost with the airbox CLI. Use it when asked to receive WhatsApp or Instagram messages, delivery statuses or channel events from Airbox, or to fix a receiver that answers 400 or fails its signature check. To add Airbox to a project first use airbox-setup, and to write to customers use airbox-templates.
+description: Receives Airbox webhooks in this project. Adds a route that checks each event's signature with the SDK, answers 2xx at once and handles message.received, message.status, message.refused and channel.updated, then tests it on localhost with a signed sample. Use it when asked to receive WhatsApp or Instagram messages, delivery statuses or channel events from Airbox, or to fix a receiver that answers 400 or fails its signature check. To add Airbox to a project first use airbox-setup, and to write to customers use airbox-templates.
 ---
 
 # Receive Airbox webhooks
 
-Read this file whole, such as with `curl -fsS https://airboxhq.dev/agent-skills/airbox-webhooks/SKILL.md`: a summary drops the reply rules below.
-
-Airbox posts every event to one https address of yours as JSON, signed the Standard Webhooks way. Read the gotchas, then follow the steps in order. [Webhooks](https://airboxhq.dev/docs/webhooks.md) is the whole guide. If the project has no Airbox SDK or key yet, follow the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md) first.
+Airbox posts every event to one https address of yours as JSON, signed the Standard Webhooks way. Read the gotchas, then follow the steps in order. [Webhooks](https://airboxhq.dev/docs/webhooks.md) is the whole guide. If the project has no Airbox SDK or key yet, follow the `airbox-setup` skill first.
 
 ## Replies
 
 End your last reply to the person in this order, with nothing before «Done» and nothing after the last line:
 
 - Done: one sentence on what works now, then «Details are in the README under «Airbox».», such as «The route checks signatures and answers 200, and a wrong secret gets 400. Details are in the README under «Airbox».»
-- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. The claim comes first while it's unclaimed. Such as:
-  1. Claim the workspace
-  2. Deploy the project
-  3. Put the route on the Webhook page
-- Last, on a line of its own with no label: the first of those steps as the ask in bold, with a link to its page when it has one. If you signed up yourself and they haven't claimed the workspace yet: «**Send me your email to claim the workspace.** Otherwise it's deleted on <the day signup printed, without the time, such as 16 December>.» When they send it, claim as the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md) says. After the claim, if the project isn't public yet: «**Make the route public?** Deploy the project, then put its address on the [Webhook](<its page>) page.» Once it is: «**Ready for events?** Put `https://<host>/<route>` on the [Webhook](<its page>) page, tick the events it handles and save the Signing secret as `AIRBOX_WEBHOOK_SECRET`.», with the route's real address.
+- To go live: «To go live:», then the steps left as a numbered list, in order, a few words each and no links. Such as:
+  1. Deploy the project
+  2. Put the route on the Webhook page
+- Last, on a line of its own with no label: the first of those steps as the ask in bold, with a link to its page when it has one. If the project isn't public yet: «**Make the route public?** Deploy the project, then put its address on the [Webhook](<its page>) page.» Once it is: «**Ready for events?** Put `https://<host>/<route>` on the [Webhook](<its page>) page, tick the events it handles and save the Signing secret as `AIRBOX_WEBHOOK_SECRET`.», with the route's real address.
 
 Put no file lists or test results in the reply unless the person asks.
 
-Write pages as links on their names, such as [Webhook](<url>), not bare addresses, and link the page people open, never its `.md` address. The route's address is the one exception: write it out in full, in backticks, as the person pastes it on the Webhook page. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», the claim is «подтверждение», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter.
+Write pages as links on their names, such as [Webhook](<url>), not bare addresses, and link the page people open, never its `.md` address. The route's address is the one exception: write it out in full, in backticks, as the person pastes it on the Webhook page. When a call fails or is refused, say what happened in one line, then the ask in bold, without explaining yourself first, such as «The key in `.env` was revoked. **Paste a new test key?**» When you write to the person in Russian, use the words of the Russian pages: a workspace is «организация», going live is «боевой режим», as in «Чтобы перейти в боевой режим:», the pages are «Вебхук», «Ключи API», «Каналы», «Запросы» and «Оплата», and «Вы» takes a capital letter.
 
 ## Gotchas
 
@@ -35,9 +32,9 @@ Write pages as links on their names, such as [Webhook](<url>), not bare addresse
 ## Guardrails
 
 - Keep the signing secret on the server, in `AIRBOX_WEBHOOK_SECRET`. It starts with `whsec_`. Never write it in code, print it or commit it.
-- Never switch the signature check off or loosen it to make a test pass. Test with the CLI, which signs, as step 4 shows.
+- Never switch the signature check off or loosen it to make a test pass. Test with a signed sample, as step 4 shows.
 - Change nothing in the person's Airbox account. The webhook address, its events and its secret are theirs to set.
-- Never make a live key. If the person asks you for one, say no in one line with one reason, then ask for the first step left, in bold, as the [setup skill](https://airboxhq.dev/agent-setup/SKILL.md)'s «Replies» does, such as «A live key belongs in production, and you make it on the API keys page after the claim. **Send me your email to claim the workspace.**»
+- Never make a live key. If the person asks you for one, say no in one line with one reason, then ask for the first step left, in bold, as the `airbox-setup` skill's «Replies» does, such as «A live key belongs in production, and you make it on the API keys page. **Set your webhook?**»
 
 ## 1. Add the route
 
@@ -72,15 +69,12 @@ With several workspaces, tell their events apart by `workspace.id`.
 
 ## 4. Test it on localhost
 
-Webhooks can't reach localhost, so test with the Airbox CLI. [CLI](https://airboxhq.dev/docs/cli.md) installs it, or run it through `npx -y @airboxhq/cli@0.2.0` as below.
+Webhooks can't reach localhost, so post signed samples to the route yourself. Run the project with `AIRBOX_WEBHOOK_SECRET` set to a throwaway secret, `whsec_` followed by base64 of 32 random bytes, without replacing a real one in `.env`.
 
-1. `npx -y @airboxhq/cli@0.2.0 webhooks listen --forward-to http://localhost:<the port it runs on>/<route>`, such as `http://localhost:3000/webhooks`, run in the background, forwards the workspace's test events to the route. It saves their signing secret as `AIRBOX_WEBHOOK_SECRET` in `.env`, so restart the server if it is running.
-2. `npx -y @airboxhq/cli@0.2.0 webhooks trigger http://localhost:3000/webhooks`, with the route's own address, posts a signed sample `message.received`. It signs with `--secret`, or `AIRBOX_WEBHOOK_SECRET` from the environment or `.env`, and fails unless the route answers 2xx.
-3. `--event webhook.test` sends the test event instead.
-4. `--secret whsec_d3Jvbmc=`, a wrong secret, must get 400 from the route, so the command fails.
-5. `npx -y @airboxhq/cli@0.2.0 simulate --from +77011234567 --text "Hello"` writes to the workspace as a customer with a test key, and listen prints `message.received … → 200`. See [Test mode](https://airboxhq.dev/docs/test-mode.md).
-
-To go live, the person claims the workspace first, if you signed up yourself, then deploys the project, puts the route's address on the Webhook page and saves the Signing secret from there as `AIRBOX_WEBHOOK_SECRET`.
+1. Write a short script that signs a sample `message.received` body, shaped as [message.received](https://airboxhq.dev/docs/api/message-received.md) shows, and posts it to the local route. `webhook-id` is any new id, `webhook-timestamp` is the time in seconds, and `webhook-signature` is `v1,` followed by the base64 HMAC-SHA256 of `id.timestamp.body` under the bytes the secret holds after `whsec_`. The route must answer 2xx.
+2. Send a `webhook.test` body the same way: 2xx.
+3. Sign with a wrong secret: the route must answer 400.
+4. Once the person has set the route's public address on the Webhook page (`webhook_link` gives its link) and saved the Signing secret as `AIRBOX_WEBHOOK_SECRET`, write as a customer with `simulate_inbound`. `list_deliveries` shows how the address answered, and `sign_delivery` gives an event's headers and body to post to the local route.
 
 ## 5. Report
 

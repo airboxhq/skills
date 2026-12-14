@@ -12,7 +12,7 @@
       "name": "airbox",
       "source": "./",
       "description": "Airbox, the WhatsApp and Instagram messaging API, in a project: skills for setup, webhooks and templates, and the MCP server that sends on the simulator and searches the docs.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     }
   ]
 }
